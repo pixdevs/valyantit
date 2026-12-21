@@ -337,6 +337,19 @@ img {
   padding-bottom: 6px;
 }
 
+.email-links {
+  display: grid;
+  gap: 6px;
+  overflow-wrap: anywhere;
+}
+
+.utility-inner .email-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px 16px;
+}
+
 .utility-inner a {
   color: var(--gold-light);
   font-weight: 500;
@@ -1273,7 +1286,7 @@ img {
 .contact-meta-grid {
   margin-top: 24px;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 20px;
   padding-top: 22px;
   border-top: 1px solid var(--border-dark);
