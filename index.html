@@ -50,7 +50,7 @@
     <div class="top-utility-bar">
       <div class="container utility-inner">
         <span>21TF, Jains Pebble Brook, Phase 2, Thoraipakkam, Chennai 600097</span>
-        <a href="mailto:contact@valyantitgroup.com">contact@valyantitgroup.com</a>
+        <div class="email-links"><a href="mailto:Raj@valyantit.com">Raj@valyantit.com</a><a href="mailto:Devi.bala@valyantit.com">Devi.bala@valyantit.com</a><a href="mailto:Admin@valyantit.com">Admin@valyantit.com</a></div>
       </div>
     </div>
 
@@ -703,14 +703,8 @@
           <div class="desk-card">
             <dl class="desk-details">
               <div class="desk-row">
-                <dt>Contact Name</dt>
-                <dd id="careers-contact-name">Arjun Krishnan</dd>
-              </div>
-              <div class="desk-row">
                 <dt>Email</dt>
-                <dd>
-                  <a href="mailto:careers@valyantitgroup.com" id="careers-contact-email">careers@valyantitgroup.com</a>
-                </dd>
+                <dd class="email-links"><a href="mailto:Raj@valyantit.com">Raj@valyantit.com</a><a href="mailto:Devi.bala@valyantit.com">Devi.bala@valyantit.com</a><a href="mailto:Admin@valyantit.com">Admin@valyantit.com</a></dd>
               </div>
             </dl>
           </div>
@@ -829,27 +823,24 @@
 
           <div class="contact-meta-grid">
             <div>
-              <span class="mono-label mono-label-light">CONTACT NAME</span>
-              <p class="meta-value" id="office-contact-name">Meera Sundaram</p>
-            </div>
-            <div>
               <span class="mono-label mono-label-light">EMAIL</span>
-              <p class="meta-value">
-                <a href="mailto:contact@valyantitgroup.com" id="office-contact-email">contact@valyantitgroup.com</a>
-              </p>
+              <p class="meta-value email-links"><a href="mailto:Raj@valyantit.com">Raj@valyantit.com</a><a href="mailto:Devi.bala@valyantit.com">Devi.bala@valyantit.com</a><a href="mailto:Admin@valyantit.com">Admin@valyantit.com</a></p>
             </div>
           </div>
         </div>
 
         <div class="contact-form-wrap" data-reveal>
-          <form id="contact-form" class="structured-form structured-form-light" novalidate>
+          <form id="contact-form" class="structured-form structured-form-light"
+                action="https://formsubmit.co/admin@valyantit.com" method="post">
+            <input type="hidden" name="_subject" value="New hiring inquiry | Valyant IT Group" />
+            <input type="hidden" name="_template" value="table" />
             <h3>Inquiry</h3>
 
             <div class="form-row">
               <div class="field">
                 <label for="client-name">Contact Name <span aria-hidden="true">*</span></label>
                 <input
-                  id="client-name"
+                  id="client-name" pattern=".*\S.*" title="Enter your name"
                   name="contactName"
                   type="text"
                   placeholder="Your name"
@@ -906,7 +897,7 @@
 
             <div class="form-actions">
               <button type="submit" class="btn btn-highlight">Submit Inquiry</button>
-              <p class="form-status" id="contact-status" role="status" aria-live="polite"></p>
+              <p class="form-status">FormSubmit forwards your details to Admin@valyantit.com. Complete the verification on the next page.</p>
             </div>
           </form>
         </div>

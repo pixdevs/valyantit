@@ -330,10 +330,4 @@ document.addEventListener('DOMContentLoaded', () => {
     'careers-status',
     'Thank you, {name}. Your career inquiry has been recorded for our recruitment desk.'
   );
-
-  bindForm(
-    'contact-form',
-    'contact-status',
-    'Thank you, {name}. Your hiring inquiry has been noted by our Chennai advisory team.'
-  );
 });
