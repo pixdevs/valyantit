@@ -330,4 +330,21 @@ document.addEventListener('DOMContentLoaded', () => {
     'careers-status',
     'Thank you, {name}. Your career inquiry has been recorded for our recruitment desk.'
   );
+
+  // Keep a direct email option available when the form provider is offline.
+  const inquiry = document.getElementById('contact-form');
+  const emailLink = document.getElementById('email-inquiry');
+  if (inquiry && emailLink) {
+    emailLink.addEventListener('click', () => {
+      const data = new FormData(inquiry);
+      const body = [
+        'Name: ' + data.get('contactName'),
+        'Email: ' + data.get('email'),
+        'Talent solution: ' + data.get('service'),
+        'Industry: ' + data.get('industry'),
+        'Message: ' + data.get('message')
+      ].join('\r\n');
+      emailLink.href = 'mailto:Admin@valyantit.com?subject=Hiring%20inquiry&body=' + encodeURIComponent(body);
+    });
+  }
 });
