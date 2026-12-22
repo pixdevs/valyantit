@@ -288,26 +288,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const name = form.elements.namedItem('contactName');
     name.addEventListener('input', () => name.setCustomValidity(''));
 
-    function offerEmail(message) {
-      const link = document.createElement('a');
-      link.textContent = 'Email Admin@valyantit.com';
-      link.style.textDecoration = 'underline';
-      link.href = 'mailto:Admin@valyantit.com';
-      link.addEventListener('click', () => {
-        const lines = Array.from(form.querySelectorAll('label'), label =>
-          label.textContent.replace('*', '').trim() + ': ' + label.control.value.trim()
-        );
-        link.href = 'mailto:Admin@valyantit.com?subject=' + kind +
-          '&body=' + encodeURIComponent(lines.join('\r\n'));
-      });
-      status.replaceChildren(message + ' ', link);
-    }
-
     if (!endpoint) {
-      button.textContent = 'Prepare email';
-      status.textContent = 'Send your details using your email app.';
+      status.dataset.state = 'notice';
+      status.innerHTML = 'Online submissions are temporarily unavailable. Contact <a href="mailto:Admin@valyantit.com">Admin@valyantit.com</a>.';
+      form.querySelectorAll('input, select, textarea').forEach(field => field.disabled = true);
+      continue;
     }
-
+    button.disabled = false;
     form.addEventListener('submit', async event => {
       event.preventDefault();
       if (button.disabled) return;
@@ -316,26 +303,25 @@ document.addEventListener('DOMContentLoaded', () => {
         name.reportValidity();
         return;
       }
-      if (!endpoint) {
-        offerEmail('Open the draft and press Send in your email app.');
-        status.querySelector('a').click();
-        return;
-      }
       const payload = new URLSearchParams(new FormData(form));
+      const original = payload.toString();
       payload.set('kind', kind);
+      payload.set('_email.subject', 'Valyant IT | ' + kind);
+      status.dataset.state = 'notice';
       button.disabled = true;
       status.textContent = 'Sending…';
       try {
         const response = await fetch(endpoint, {
           method: 'POST', body: payload, credentials: 'omit',
+          headers: { Accept: 'application/json' },
           signal: AbortSignal.timeout(25000)
         });
-        if (!response.ok || (await response.json()).ok !== true) throw new Error();
-        status.textContent = 'Thank you. Your details have been sent.';
+        if (!response.ok || response.redirected) throw new Error();
+        status.textContent = 'Thank you. We received your submission.';
         if (new URLSearchParams(new FormData(form)).toString() ===
-            payload.toString().split('&kind=')[0]) form.reset();
+            original) form.reset();
       } catch {
-        offerEmail('We could not confirm delivery. Your details are still here.');
+        status.textContent = 'Delivery could not be confirmed. Your details are still here. Please contact Admin@valyantit.com.';
       } finally {
         button.disabled = false;
       }
