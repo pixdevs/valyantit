@@ -279,72 +279,66 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 11. Form Validation & Inquiry Feedback
-  function bindForm(formId, statusId, successText) {
-    const form = document.getElementById(formId);
-    const status = document.getElementById(statusId);
-    if (!form || !status) return;
+  // 11. Both forms use the same mail service. Only clear confirmed submissions.
+  const endpoint = document.querySelector('meta[name="mail-endpoint"]')?.content;
+  for (const form of document.querySelectorAll('.structured-form')) {
+    const status = form.querySelector('.form-status');
+    const button = form.querySelector('button[type="submit"]');
+    const kind = form.id === 'careers-form' ? 'Careers' : 'Inquiry';
+    const name = form.elements.namedItem('contactName');
+    name.addEventListener('input', () => name.setCustomValidity(''));
 
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
-      status.classList.remove('is-error');
-      status.textContent = '';
-
-      const nameInput = form.querySelector('input[name="contactName"]');
-      const emailInput = form.querySelector('input[name="email"]');
-      let valid = true;
-
-      [nameInput, emailInput].forEach((input) => {
-        if (!input) return;
-        input.classList.remove('is-invalid');
-        const val = input.value.trim();
-        const isEmailField = input.type === 'email';
-        const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
-
-        if (!val || (isEmailField && !emailValid)) {
-          input.classList.add('is-invalid');
-          valid = false;
-        }
+    function offerEmail(message) {
+      const link = document.createElement('a');
+      link.textContent = 'Email Admin@valyantit.com';
+      link.style.textDecoration = 'underline';
+      link.href = 'mailto:Admin@valyantit.com';
+      link.addEventListener('click', () => {
+        const lines = Array.from(form.querySelectorAll('label'), label =>
+          label.textContent.replace('*', '').trim() + ': ' + label.control.value.trim()
+        );
+        link.href = 'mailto:Admin@valyantit.com?subject=' + kind +
+          '&body=' + encodeURIComponent(lines.join('\r\n'));
       });
+      status.replaceChildren(message + ' ', link);
+    }
 
-      if (!valid) {
-        status.classList.add('is-error');
-        status.textContent = 'Please provide a valid Contact Name and Email address.';
+    if (!endpoint) {
+      button.textContent = 'Prepare email';
+      status.textContent = 'Send your details using your email app.';
+    }
+
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (button.disabled) return;
+      if (!name.value.trim()) {
+        name.setCustomValidity('Please enter your name.');
+        name.reportValidity();
         return;
       }
-
-      const contactName = nameInput.value.trim();
-      status.textContent = successText.replace('{name}', contactName);
-      form.reset();
-    });
-
-    form.querySelectorAll('input, textarea').forEach((field) => {
-      field.addEventListener('input', () => {
-        field.classList.remove('is-invalid');
-      });
-    });
-  }
-
-  bindForm(
-    'careers-form',
-    'careers-status',
-    'Thank you, {name}. Your career inquiry has been recorded for our recruitment desk.'
-  );
-
-  // Keep a direct email option available when the form provider is offline.
-  const inquiry = document.getElementById('contact-form');
-  const emailLink = document.getElementById('email-inquiry');
-  if (inquiry && emailLink) {
-    emailLink.addEventListener('click', () => {
-      const data = new FormData(inquiry);
-      const body = [
-        'Name: ' + data.get('contactName'),
-        'Email: ' + data.get('email'),
-        'Talent solution: ' + data.get('service'),
-        'Industry: ' + data.get('industry'),
-        'Message: ' + data.get('message')
-      ].join('\r\n');
-      emailLink.href = 'mailto:Admin@valyantit.com?subject=Hiring%20inquiry&body=' + encodeURIComponent(body);
+      if (!endpoint) {
+        offerEmail('Open the draft and press Send in your email app.');
+        status.querySelector('a').click();
+        return;
+      }
+      const payload = new URLSearchParams(new FormData(form));
+      payload.set('kind', kind);
+      button.disabled = true;
+      status.textContent = 'Sending…';
+      try {
+        const response = await fetch(endpoint, {
+          method: 'POST', body: payload, credentials: 'omit',
+          signal: AbortSignal.timeout(25000)
+        });
+        if (!response.ok || (await response.json()).ok !== true) throw new Error();
+        status.textContent = 'Thank you. Your details have been sent.';
+        if (new URLSearchParams(new FormData(form)).toString() ===
+            payload.toString().split('&kind=')[0]) form.reset();
+      } catch {
+        offerEmail('We could not confirm delivery. Your details are still here.');
+      } finally {
+        button.disabled = false;
+      }
     });
   }
 });
