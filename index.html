@@ -50,7 +50,7 @@
     <div class="top-utility-bar">
       <div class="container utility-inner">
         <span>21TF, Jains Pebble Brook, Phase 2, Thoraipakkam, Chennai 600097</span>
-        <div class="email-links"><a href="mailto:Raj@valyantit.com">Raj@valyantit.com</a><a href="mailto:Devi.bala@valyantit.com">Devi.bala@valyantit.com</a><a href="mailto:Admin@valyantit.com">Admin@valyantit.com</a></div>
+        <div class="email-links"><a href="mailto:Admin@valyantit.com">Admin@valyantit.com</a></div>
       </div>
     </div>
 
@@ -704,7 +704,7 @@
             <dl class="desk-details">
               <div class="desk-row">
                 <dt>Email</dt>
-                <dd class="email-links"><a href="mailto:Raj@valyantit.com">Raj@valyantit.com</a><a href="mailto:Devi.bala@valyantit.com">Devi.bala@valyantit.com</a><a href="mailto:Admin@valyantit.com">Admin@valyantit.com</a></dd>
+                <dd class="email-links"><a href="mailto:Admin@valyantit.com">Admin@valyantit.com</a></dd>
               </div>
             </dl>
           </div>
@@ -716,12 +716,13 @@
               <h3>Careers</h3>
             </div>
 
-            <form id="careers-form" class="structured-form" novalidate>
+            <form id="careers-form" class="structured-form" method="post">
+              <input type="text" name="fax" hidden tabindex="-1" autocomplete="off" />
               <div class="form-row">
                 <div class="field">
                   <label for="career-name">Contact Name <span aria-hidden="true">*</span></label>
                   <input
-                    id="career-name"
+                    id="career-name" maxlength="120"
                     name="contactName"
                     type="text"
                     placeholder="Full name"
@@ -824,23 +825,21 @@
           <div class="contact-meta-grid">
             <div>
               <span class="mono-label mono-label-light">EMAIL</span>
-              <p class="meta-value email-links"><a href="mailto:Raj@valyantit.com">Raj@valyantit.com</a><a href="mailto:Devi.bala@valyantit.com">Devi.bala@valyantit.com</a><a href="mailto:Admin@valyantit.com">Admin@valyantit.com</a></p>
+              <p class="meta-value email-links"><a href="mailto:Admin@valyantit.com">Admin@valyantit.com</a></p>
             </div>
           </div>
         </div>
 
         <div class="contact-form-wrap" data-reveal>
-          <form id="contact-form" class="structured-form structured-form-light"
-                action="https://formsubmit.co/admin@valyantit.com" method="post" target="_blank" rel="noopener">
-            <input type="hidden" name="_subject" value="New hiring inquiry | Valyant IT Group" />
-            <input type="hidden" name="_template" value="table" />
+          <form id="contact-form" class="structured-form structured-form-light" method="post">
+              <input type="text" name="fax" hidden tabindex="-1" autocomplete="off" />
             <h3>Inquiry</h3>
 
             <div class="form-row">
               <div class="field">
                 <label for="client-name">Contact Name <span aria-hidden="true">*</span></label>
                 <input
-                  id="client-name" pattern=".*\S.*" title="Enter your name"
+                  id="client-name" maxlength="120" pattern=".*\S.*" title="Enter your name"
                   name="contactName"
                   type="text"
                   placeholder="Your name"
@@ -897,7 +896,7 @@
 
             <div class="form-actions">
               <button type="submit" class="btn btn-highlight">Submit Inquiry</button>
-              <p class="form-status">FormSubmit opens in a new tab. If submission fails, <a id="email-inquiry" href="mailto:Admin@valyantit.com"><u>send your inquiry by email</u></a>.</p>
+              <p class="form-status" id="contact-status" role="status" aria-live="polite"></p>
             </div>
           </form>
         </div>
@@ -931,6 +930,6 @@
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=valyant-mail-1"></script>
 </body>
 </html>
